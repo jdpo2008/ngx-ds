@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from '@storybook/angular';
-import { AfterViewInit, Component, signal, TemplateRef, viewChild } from '@angular/core';
+import { Component, computed, signal, TemplateRef, viewChild } from '@angular/core';
 import {
   TableComponent,
   TableAction,
@@ -396,7 +396,7 @@ class VariantsWrapper {
     <div style="padding: 1.5rem;">
       <ngx-ds-table
         [data]="users"
-        [columns]="columns"
+        [columns]="columns()"
         [clientSide]="true"
         [paginated]="true"
         [pageSize]="5"
@@ -441,42 +441,34 @@ class VariantsWrapper {
     </ng-template>
   `,
 })
-class CustomCellsWrapper implements AfterViewInit {
+class CustomCellsWrapper {
   users = USERS;
-
-  columns: TableColumn<User>[] = [
-    { key: 'id', label: 'ID', sortable: true, width: '70px', align: 'center' },
-    { key: 'name', label: 'Nombre', sortable: true, minWidth: '160px' },
-    { key: 'role', label: 'Rol', sortable: true, width: '120px' },
-    { key: 'score', label: 'Puntuación', sortable: true, minWidth: '180px' },
-    { key: 'active', label: 'Estado', sortable: true, width: '110px' },
-  ];
 
   readonly roleTpl = viewChild<TemplateRef<any>>('roleTpl');
   readonly scoreTpl = viewChild<TemplateRef<any>>('scoreTpl');
   readonly statusTpl = viewChild<TemplateRef<any>>('statusTpl');
 
-  ngAfterViewInit(): void {
-    this.columns = [
-      { key: 'id', label: 'ID', sortable: true, width: '70px', align: 'center' },
-      { key: 'name', label: 'Nombre', sortable: true, minWidth: '160px' },
-      { key: 'role', label: 'Rol', sortable: true, width: '120px', cellTemplate: this.roleTpl()! },
-      {
-        key: 'score',
-        label: 'Puntuación',
-        sortable: true,
-        minWidth: '180px',
-        cellTemplate: this.scoreTpl()!,
-      },
-      {
-        key: 'active',
-        label: 'Estado',
-        sortable: true,
-        width: '110px',
-        cellTemplate: this.statusTpl()!,
-      },
-    ];
-  }
+  // Derived from the view queries, so the table gets the templates once they resolve
+  // (a field set in ngAfterViewInit doesn't re-render an OnPush host).
+  readonly columns = computed<TableColumn<User>[]>(() => [
+    { key: 'id', label: 'ID', sortable: true, width: '70px', align: 'center' },
+    { key: 'name', label: 'Nombre', sortable: true, minWidth: '160px' },
+    { key: 'role', label: 'Rol', sortable: true, width: '120px', cellTemplate: this.roleTpl() },
+    {
+      key: 'score',
+      label: 'Puntuación',
+      sortable: true,
+      minWidth: '180px',
+      cellTemplate: this.scoreTpl(),
+    },
+    {
+      key: 'active',
+      label: 'Estado',
+      sortable: true,
+      width: '110px',
+      cellTemplate: this.statusTpl(),
+    },
+  ]);
 
   badgeStyle(role: string): string {
     const map: Record<string, string> = {
@@ -694,16 +686,9 @@ class ActionsWrapper {
     </ng-template>
   `,
 })
-class ExpandableRowsWrapper implements AfterViewInit {
+class ExpandableRowsWrapper {
   users = USERS.slice(0, 6);
   columns = BASE_COLUMNS.slice(0, 5);
-
-  readonly detailTplRef = viewChild<TemplateRef<any>>('detailTpl');
-  detailTpl: TemplateRef<any> | null = null;
-
-  ngAfterViewInit(): void {
-    this.detailTpl = this.detailTplRef()!;
-  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
