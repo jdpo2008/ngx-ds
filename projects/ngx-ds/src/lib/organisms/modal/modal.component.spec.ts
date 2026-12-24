@@ -38,6 +38,15 @@ describe('ModalComponent', () => {
     expect(closedCount()).toBe(1);
   });
 
+  it('does not cancel the default action of clicks inside the panel', () => {
+    // A handler returning false makes Angular call preventDefault(): labels, links and
+    // submit buttons in the panel would stop working.
+    const { fixture } = setup();
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    (fixture.nativeElement.querySelector('.modal__body') as HTMLElement).dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+  });
+
   it('respects closeOnBackdrop=false', () => {
     const { cmp } = setup({ closeOnBackdrop: false });
     cmp.onBackdropClick();

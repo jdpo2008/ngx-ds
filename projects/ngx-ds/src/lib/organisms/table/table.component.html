@@ -102,7 +102,7 @@
               isSortActive(col) ? (isSortAsc(col) ? 'ascending' : 'descending') : null
             "
             [attr.tabindex]="col.sortable ? 0 : null"
-            (click)="col.sortable && onSort(col)"
+            (click)="onSort(col)"
             (keydown.enter)="onSortKeydown($event, col)"
             (keydown.space)="onSortKeydown($event, col)"
           >

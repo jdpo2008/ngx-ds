@@ -64,4 +64,13 @@ export class DrawerComponent {
   onBackdropClick(): void {
     if (this.closeOnBackdrop()) this.close();
   }
+
+  /**
+   * Overlay clicks, including those bubbling up from the panel. Returns nothing on purpose:
+   * a template handler that returns `false` makes Angular call `preventDefault()`, which
+   * would break labels, links and submit buttons inside the panel.
+   */
+  protected onOverlayClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.onBackdropClick();
+  }
 }
