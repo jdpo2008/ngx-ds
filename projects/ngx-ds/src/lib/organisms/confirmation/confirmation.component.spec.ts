@@ -23,6 +23,22 @@ describe('ConfirmationComponent', () => {
     expect(service.state().isOpen).toBe(false);
   });
 
+  it('does not cancel the default action of clicks inside the dialog', () => {
+    const { fixture, service } = setup();
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    (fixture.nativeElement.querySelector('.confirmation-modal__body') as HTMLElement).dispatchEvent(
+      event,
+    );
+    expect(event.defaultPrevented).toBe(false);
+    expect(service.state().isOpen).toBe(true);
+  });
+
+  it('cancels when the overlay itself is clicked', async () => {
+    const { fixture, result } = setup();
+    (fixture.nativeElement.querySelector('.confirmation-overlay') as HTMLElement).click();
+    await expect(result).resolves.toBe(false);
+  });
+
   it('stays open on backdrop click when closeOnBackdrop is false', () => {
     const { fixture, service } = setup(false);
     fixture.componentInstance.onBackdropClick();

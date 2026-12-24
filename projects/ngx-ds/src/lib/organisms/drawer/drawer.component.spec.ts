@@ -47,6 +47,13 @@ describe('DrawerComponent', () => {
     expect(el.querySelector('[role="dialog"]')).toBeNull();
   });
 
+  it('does not cancel the default action of clicks inside the panel', () => {
+    const { el } = setup();
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    el.querySelector<HTMLElement>('.drawer__body')!.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+  });
+
   it('ignores overlay clicks when closeOnBackdrop is false', () => {
     const { cmp, el } = setup({ closeOnBackdrop: false });
     el.querySelector<HTMLElement>('.drawer-overlay')!.click();

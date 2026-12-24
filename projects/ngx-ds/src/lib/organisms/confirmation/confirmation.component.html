@@ -1,9 +1,6 @@
 @if (state().isOpen) {
   <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- backdrop click is a mouse shortcut; keyboard users close with Escape -->
-  <div
-    class="confirmation-overlay"
-    (click)="$event.target === $event.currentTarget && onBackdropClick()"
-  >
+  <div class="confirmation-overlay" (click)="onOverlayClick($event)">
     <div
       class="confirmation-modal"
       [class.confirmation-modal--danger]="state().type === 'danger'"

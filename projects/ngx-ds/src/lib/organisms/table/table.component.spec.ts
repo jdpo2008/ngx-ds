@@ -57,6 +57,21 @@ describe('TableComponent', () => {
     expect(cmp.effectiveSort()).toBeNull();
   });
 
+  it('does not cancel the default action of clicks on non-sortable headers', () => {
+    // A header template may hold a checkbox or a link. `sortable: false` (not just absent)
+    // used to make the click handler return false, and Angular then cancels the click.
+    const { fixture, cmp } = setup({
+      columns: [COLUMNS[0], { ...COLUMNS[1], sortable: false }, COLUMNS[2]],
+    });
+    const th = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('thead th'),
+    ).find((h) => h.textContent?.includes('Ciudad'))!;
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    th.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(cmp.effectiveSort()).toBeNull();
+  });
+
   it('applies the global filter over visible columns', () => {
     const { cmp } = setup({ globalFilter: true });
     cmp.onFilterChange('sevi');
