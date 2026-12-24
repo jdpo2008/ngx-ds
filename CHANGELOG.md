@@ -4,6 +4,13 @@ All notable changes to `@jdpo2008/ngx-ds` are documented here. The project follo
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-24
+
+### Fixed
+
+- Modal, Drawer and Confirmation no longer cancel clicks inside their panel. Labels of checkboxes and radios, links and submit buttons placed in the panel work again (the overlay's click handler returned `false`, which makes Angular call `preventDefault()`).
+- Table: clicking a header with `sortable: false` no longer cancels the click, so checkboxes or links in a header template work.
+
 ## [1.4.0] - 2026-11-26
 
 ### Added
@@ -368,6 +375,7 @@ First public release.
 - CI runs format, lint, tests, the library build and the Storybook build (#3).
 - Release workflow that publishes to npm when a GitHub release is published.
 
+[1.4.1]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.4.1
 [1.4.0]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.4.0
 [1.3.0]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.3.0
 [1.2.2]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.2.2
