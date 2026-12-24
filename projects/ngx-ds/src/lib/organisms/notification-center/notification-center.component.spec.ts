@@ -43,6 +43,13 @@ describe('NotificationCenterComponent', () => {
     expect(el.querySelector('.nc__badge')).toBeNull();
   });
 
+  it('shows both filter counts, even at 0, so the tabs keep the same size', () => {
+    const { el, run, cmp } = setup([{ id: 1, type: 'info', title: 'x', read: true }]);
+    run(() => cmp.togglePanel());
+    const counts = [...el.querySelectorAll('.nc__filter-count')].map((c) => c.textContent?.trim());
+    expect(counts).toEqual(['1', '0']);
+  });
+
   it('opens the panel from the bell and lists notifications', () => {
     const { cmp, el, run } = setup();
     run(() => el.querySelector<HTMLElement>('.nc__bell-wrap button')!.click());
