@@ -4,6 +4,12 @@ All notable changes to `@jdpo2008/ngx-ds` are documented here. The project follo
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-24
+
+### Fixed
+
+- Notification Center: the "All" and "Unread" filter tabs always show their count, including 0, so the two tabs keep the same height when nothing is unread.
+
 ## [1.4.1] - 2026-12-24
 
 ### Fixed
@@ -375,6 +381,7 @@ First public release.
 - CI runs format, lint, tests, the library build and the Storybook build (#3).
 - Release workflow that publishes to npm when a GitHub release is published.
 
+[1.4.2]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.4.2
 [1.4.1]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.4.1
 [1.4.0]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.4.0
 [1.3.0]: https://github.com/jdpo2008/ngx-ds/releases/tag/v1.3.0
